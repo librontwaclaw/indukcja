@@ -100,7 +100,7 @@ function dropMagnet() {
 function updatePhysics(dt) {
     if (!isFalling) return;
     
-    const simDt = dt * slowMotion;
+    const simDt = dt * slowMotion/3;
     elapsedSimTime += simDt;
     velocity += g * simDt;
     magnetY += velocity * pxPerMeter * simDt;
@@ -206,13 +206,13 @@ function drawScope() {
 
     scopeCtx.fillStyle = "#555";
     scopeCtx.font = "11px Arial";
-    scopeCtx.fillText("0.00 s", 5, midY + 14);
-    scopeCtx.fillText(`${totalCycleTime.toFixed(2)} s`, w - 42, midY + 14);
+    //scopeCtx.fillText("0.00 s", 5, midY + 14);
+    //scopeCtx.fillText(`${totalCycleTime.toFixed(2)} s`, w - 42, midY + 14);
     
-    scopeCtx.fillText(`+${scopeMaxRange.toFixed(1)} V`, 6, 14);
-    scopeCtx.fillText(`+${(scopeMaxRange / 2).toFixed(2)} V`, 6, midY / 2 + 4);
-    scopeCtx.fillText(`-${(scopeMaxRange / 2).toFixed(2)} V`, 6, midY + midY / 2 + 4);
-    scopeCtx.fillText(`-${scopeMaxRange.toFixed(1)} V`, 6, h - 6);
+    //scopeCtx.fillText(`+${scopeMaxRange.toFixed(1)} V`, 6, 14);
+    //scopeCtx.fillText(`+${(scopeMaxRange / 2).toFixed(2)} V`, 6, midY / 2 + 4);
+    //scopeCtx.fillText(`-${(scopeMaxRange / 2).toFixed(2)} V`, 6, midY + midY / 2 + 4);
+    //scopeCtx.fillText(`-${scopeMaxRange.toFixed(1)} V`, 6, h - 6);
 
     drawWave(scopeCtx, midY, w);
 
